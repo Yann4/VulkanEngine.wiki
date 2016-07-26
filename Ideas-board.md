@@ -3,18 +3,17 @@
     class Graphics
     {
     private:
-        std::unordered_map<GraphicsComponent> objects;
+        std::unordered_map<Buffers> objects;
     public:
-        bool UpdateObject(std::string identifier, updateInfoStruct& structure)
+        std::shared_ptr<Buffers> getBuffers(std::string identifier)
         {
-             if(!objects.contains(identifier))
-                 return false;
-              objects[identifier].update();
+            //return pointer to buffer struct
         }
 
-        void Draw(Camera& cam)
+        void Draw(Camera& cam, GameObject& object)
         {
-             //Hmm.
+             cam.frustumCheck(object);
+             object.Draw();
         }
     };
 
@@ -23,24 +22,25 @@
         VertexBuffer vb;
         IndexBuffer ib;
     };
+
     class GraphicsComponent
     {
     private:
-        Buffers* buffers;
+        std::shared_ptr<Buffers> buffers;
         Matrix worldMatrix;
         //.... 
-    private:       
+    public:
+        void Draw();
     }
 
     class GameObject
     {
     private:
-        string graphicsComponentIdentifier;
-        Graphics* graphics;
+        GraphicsComponent graphics;
     public:
         void Draw()
         {
-             graphics->UpdateObject(graphicsComponent, /*relevant information, matrices and stuff*/);
+             graphics.Draw();
         }
     }
 
