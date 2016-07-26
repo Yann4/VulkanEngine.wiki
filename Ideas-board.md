@@ -1,9 +1,33 @@
 # Architecture
+
+    class Graphics
+    {
+    private:
+        std::unordered_map<GraphicsComponent> objects;
+    public:
+        bool UpdateObject(std::string identifier, updateInfoStruct& structure)
+        {
+             if(!objects.contains(identifier))
+                 return false;
+              objects[identifier].update();
+        }
+
+        void Draw(Camera& cam)
+        {
+             //Hmm.
+        }
+    };
+
+    struct Buffers
+    {
+        VertexBuffer vb;
+        IndexBuffer ib;
+    };
     class GraphicsComponent
     {
     private:
-        VertexBuffer vb;
-        IndexBuffer ib;
+        Buffers* buffers;
+        Matrix worldMatrix;
         //.... 
     private:       
     }
@@ -16,7 +40,7 @@
     public:
         void Draw()
         {
-             graphics->DrawObject(graphicsComponent, /*relevant information, matrices and stuff*/);
+             graphics->UpdateObject(graphicsComponent, /*relevant information, matrices and stuff*/);
         }
     }
 
